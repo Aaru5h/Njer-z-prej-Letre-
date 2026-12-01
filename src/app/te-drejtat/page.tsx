@@ -1,0 +1,3 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Të drejtat e autorit" };
+export default function CopyrightPage() { return <article className="legal-page shell"><h1>Të drejtat e autorit</h1><p>Shkrimet mbeten pronë e autorëve të tyre. Të drejtat që i jepen revistës për një vepër të pranuar përshkruhen te <a href="/kushtet-e-dergimit">kushtet e dërgimit</a>.</p><p>Tekstet, fotografitë dhe ilustrimet nuk mund të ripërdoren pa lejen e mbajtësve të të drejtave, përveç rasteve të lejuara me ligj. Për kërkesa ribotimi, shkruani te <a href="mailto:njerezprejletre@gmail.com">njerezprejletre@gmail.com</a>.</p><p><strong>Shënim përpara lançimit:</strong> konfirmoni kushtet për imazhet dhe materialet e licencuara për çdo shkrim.</p></article>; }

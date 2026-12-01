@@ -1,20 +1,21 @@
 # Njerëz prej Letre — Marginalia
 
-An Albanian-first literary magazine prototype built with Next.js. See [Design.md](./Design.md) for the visual direction, [WORKFLOW.md](./WORKFLOW.md) for the production path, [HANDOVER.md](./HANDOVER.md) for the editor workflow, and [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) for what is needed before publication.
+Albanian literary magazine front end, built with Next.js 15. The established editorial design and components are retained. The chosen launch stack is **Netlify Free + WordPress.com Free + Resend Free**. Public articles come from published WordPress posts when `WORDPRESS_API_URL` is configured; without it the site displays clearly labelled sample content. WordPress owns authentication and article, category, tag and author management. `/admin` redirects to its dashboard. See [DEPLOY_NETLIFY.md](./DEPLOY_NETLIFY.md) for the account and DNS steps.
 
-## Run locally
+## Local run and checks
 
 ```bash
 npm install
 npm run dev
+npm run build
 ```
 
-Open `http://localhost:3000`. Run `npm run build` for a production compile check.
+Copy `.env.example` to `.env.local` and fill values locally. Do not commit `.env.local`. The free WordPress.com site uses `https://YOUR-SITE.wordpress.com/wp-json` as its public REST base. Keep its default `.wordpress.com` address; the magazine's custom domain points only to Netlify. Categories should use the slugs `letersi`, `zera-te-rinj`, `diaspora`, `kritike`, and `ide`. Published posts appear on the site within about 60 seconds. Drafts and private submissions are never queried or displayed. WordPress users who author posts supply the name and biography shown on author pages.
 
-The prototype currently reads content from `src/lib/content.ts`. The introductory post “Lexoj, prandaj kuptoj!” was republished from the client's public Substack link; the other articles and individual author profiles remain illustrative. WordPress is the chosen production CMS, but no WordPress account or endpoint has been supplied. Forms explicitly remain in preview mode and do not send data. The manuscript form requires a URL for demonstration; production will also support private file uploads. The prototype is marked `noindex` to avoid indexing sample people and articles.
+## Forms and newsletter
 
-## Editorial dashboard entry
+Contact and manuscript forms POST to `/api/message`, which validates input and sends email through Resend. Manuscripts must be PDFs: a file attachment up to 5 MB or a direct HTTPS link ending in `.pdf`. The email explicitly marks submissions as awaiting review; there is no code path from a submission to a public article. Configure `RESEND_API_KEY` and a verified `MAIL_FROM` to activate delivery. The newsletter button opens the supplied Substack page, where subscription and unsubscribe are handled.
 
-`/admin` is the entry point for editors. Set `WORDPRESS_ADMIN_URL` to the client-owned WordPress dashboard's full HTTPS URL (for example, `https://cms.njerezprejletre.com/wp-admin/`). The route then redirects to WordPress, where login, roles, editing, drafts and publishing are managed. It returns HTTP 503 until that URL is configured, and refuses an insecure, malformed or credential-bearing URL. This route does not create a separate Next.js login or store editorial credentials.
+## Release guard
 
-For production, enforce HTTPS on WordPress administration, enable two-factor authentication and login rate limits, give the client an owner Administrator account, and use Editor accounts for routine publishing. The actual WordPress installation and its content integration are still required before CRUD is available.
+The site remains `noindex` until `ENABLE_INDEXING=true` **and** `WORDPRESS_API_URL` is set. Confirm live content, forms, consent copy and privacy policy before setting it. See [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) and [HANDOVER.md](./HANDOVER.md).

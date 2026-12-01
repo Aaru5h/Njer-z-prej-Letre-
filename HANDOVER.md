@@ -1,22 +1,17 @@
-# Editor handover outline
+# Owner handover
 
-The WordPress CMS is planned and has not been provisioned for this prototype. The public site's `/admin` route will open the WordPress dashboard after `WORDPRESS_ADMIN_URL` is configured. WordPress owns login and content permissions. These steps describe the editorial workflow to implement and verify before client handover.
+## Publish and manage writing
 
-## Publish an article
-1. Sign in to the client-owned WordPress admin account.
-2. Open **Articles → Add new**. Enter the title, summary, body, language and optional translated-article link.
-3. Assign the approved author, one main section, and relevant tags. Add licensed imagery and alt text where needed.
-4. Preview on desktop and mobile. Check attribution, links and spelling.
-5. Save as a draft for editor review. An editor approves and schedules or publishes it.
+Open `https://njerezprejletre.com/admin` after `WORDPRESS_ADMIN_URL` is configured; it opens the client's free WordPress.com editorial site. Log in with an Editor or Administrator account. In **Posts**, create a draft, add title, excerpt and body, choose one of the five section categories and any relevant tags, and assign the author. Preview and then publish. Edit or move a post back to Draft/Trash in WordPress to update or remove it from the public site. Changes are normally reflected within 60 seconds. Only published posts appear publicly.
 
-## Edit a page or author
-Open **Pages** or **Authors**, make the change, preview it, and publish the revision. Author profiles should include a biography and all approved article links.
+## Authors, categories and pages
 
-## Manage sections and tags
-Use **Articles → Categories** for the magazine's five main sections. Use **Tags** for specific themes. Avoid creating near-duplicate tags; keep a small editorial vocabulary.
+Edit a WordPress user's display name and biography for their public author profile. Give each writer a separate account with the least permissions needed. Use **Posts → Categories** for the five section slugs documented in README, and **Posts → Tags** for themes. Static About, privacy and rights text currently lives in the matching `src/app` pages; update and redeploy these files when approved copy changes.
 
-## Review a submission
-Open the private **Submissions** queue. Check the manuscript and publication consent, record the review decision, and contact the writer. For accepted work, create a separate draft article and assign the approved author. Submissions never become public automatically. Follow the agreed retention and withdrawal policy for files.
+## Review submissions and contact
 
-## Routine care
-Review backups, WordPress updates, form delivery, newsletter signup and analytics regularly. The final handover should include account owners, recovery access, hosting details and a recorded walkthrough with screenshots from the actual CMS.
+Submitted PDF files/direct PDF links arrive at the configured editorial email as messages marked **for review**. Read and decide privately. To publish accepted work, create a separate WordPress draft and obtain the necessary approval. Never treat the email itself as a published post. Contact inquiries arrive in the same inbox. Monitor delivery, spam and mailbox storage. Set an agreed retention and withdrawal policy for attachments before launch.
+
+## Newsletter and operations
+
+The newsletter button opens the magazine's Substack page; manage subscribers, sender details and issues in Substack. Set environment variables in Netlify, not in Git. WordPress.com manages its hosted WordPress updates and backups; the client should maintain recovery access and exported copies of important content. Test the forms after deployment changes and confirm `sitemap.xml` after indexing is enabled. See [DEPLOY_NETLIFY.md](./DEPLOY_NETLIFY.md) for the chosen hosting and DNS workflow.
