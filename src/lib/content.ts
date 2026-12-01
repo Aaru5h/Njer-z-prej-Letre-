@@ -13,6 +13,7 @@ export type Article = {
   excerpt: string;
   tags: string[];
   paragraphs: string[];
+  html?: string;
   quote?: string;
   illustrative?: boolean;
   sourceUrl?: string;

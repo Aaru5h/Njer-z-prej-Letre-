@@ -1,33 +1,26 @@
-# What is needed to publish
+# Launch checklist
 
-The current repository is a visual and interaction prototype. The introductory Substack post is real client content; sample people and articles must be replaced before launch. The submission and newsletter forms validate locally but do not deliver or store data.
+## Implemented in this repository
 
-## Decisions and access from the client
+- [x] Responsive editorial pages, sections, search, article and author routes, mobile navigation.
+- [x] WordPress REST reader for published posts, categories, tags and WordPress author profiles; `/admin` dashboard redirect.
+- [x] Manuscript and contact API with server validation, honeypot, file limit and delivery error states. A submission never creates a post.
+- [x] Substack newsletter and Instagram links supplied by the client.
+- [x] Client confirmed `njerezprejletre@gmail.com` as the contact and submission inbox, PDF-only manuscripts, and the supplied publication-rights statement.
+- [x] Metadata, Open Graph image, article structured data, sitemap, robots and opt-in indexing.
+- [x] Rights/consent, copyright and provisional privacy pages.
 
-- Domain name and registrar account owned by the client.
-- Hosting accounts for the Next.js front end and WordPress CMS, with billing and admin access in the client's name.
-- A WordPress administrator account for the editor, plus a recovery administrator.
-- Approved logo or permission to finalize the typographic mark shown in this prototype.
-- Approved articles, author names, biographies, categories, tags, translations, and any photography or illustrations, with usage rights.
-- Approved daily quotes and a policy for sourcing/attribution; approved book recommendations and edition details.
-- Instagram profile URL and permission to link to it.
-- Newsletter provider account, sender address, mailing list, consent wording and preferred signup process.
-- Analytics provider choice and privacy/consent requirements for the intended audience.
-- Editorial contact address, general inquiry routing, response timeframe, submission limits, accepted file types and maximum upload size.
-- Copyright, publication permission, privacy, retention and withdrawal policies reviewed by the client.
+## Chosen free services and external setup before public launch
 
-## Engineering before publication
+- [ ] Client creates a WordPress.com Free account and site at `YOUR-SITE.wordpress.com` (none exists yet), keeps the site public for REST access, and selects "Discourage search engines" for the CMS copy. Add the five categories; verify draft, publish, unpublish and delete workflows.
+- [ ] Developer creates a Netlify Free account and project (none exists yet), connects this GitHub repository, and adds `njerezprejletre.com` as a custom domain. Deploy the Next.js application with server routes enabled. Set all environment variables from `.env.example` in Netlify's environment settings. Record account and repository ownership for handover or later transfer.
+- [ ] Client creates a Resend Free account (none exists yet), verifies `njerezprejletre.com` as a sending domain, and provides the API key through Netlify's secret settings. Test a real contact message and a real PDF attachment arriving at `njerezprejletre@gmail.com`. The Gmail address is the receiver, not the unverified sender.
+- [ ] Provide approved launch articles and licensed images; replace illustrative samples and add bylines and confirm whether the Substack article may be republished here.
+- [ ] Supply or approve final About, privacy and copyright text, including retention/withdrawal rules for emailed manuscripts. The supplied publication-rights statement and PDF-only submission format have been confirmed; the privacy page is explicitly provisional.
+- [ ] Decide whether to use analytics. If GA4 is chosen, set its G- measurement ID and review the privacy wording and consent flow.
+- [ ] End-to-end test login, article management, article URLs, both forms, newsletter flow and mobile navigation on the deployed staging URL.
+- [ ] Only after the above, set `ENABLE_INDEXING=true`, deploy, verify sitemap and canonical URLs, and submit sitemap to search engines.
 
-- Provision and secure WordPress; define article, author, category, tag, page and translation fields; create editor permissions and backups.
-- Point `/admin` to the live HTTPS WordPress dashboard with `WORDPRESS_ADMIN_URL`; enable two-factor authentication and login rate limits, then verify unauthenticated visitors reach the WordPress login and editors can sign in.
-- Replace `src/lib/content.ts` sample data with a typed WordPress API layer and draft preview.
-- Build private submission intake with file/link storage, spam protection, editor notification and review status. Never publish directly from a submission.
-- Connect the contact form and newsletter form to the chosen services; test inquiry delivery, newsletter confirmation and unsubscribe.
-- Add real Instagram link, analytics and consent controls.
-- Replace `noindex` with production SEO metadata, canonical URLs, article structured data, sitemap and social share images.
-- Complete responsive, keyboard, screen reader, performance, form delivery and editorial workflow QA on staging.
-- Train the editor, document article publishing and submission review, and verify client ownership of all accounts and assets.
+## DNS at Spaceship
 
-## Release gate
-
-Do not make the site public until real content, legal text, private submission delivery, newsletter delivery, WordPress permissions, backups and end-to-end tests are approved.
+The supplied who.is screenshots show two A records and AWS network attribution, but omit their values. Do **not** replace existing DNS based on that screenshot. For a standard Netlify project using external Spaceship DNS, Netlify documents `@` A `75.2.60.5` and `www` CNAME `<project-name>.netlify.app`. The CNAME value is project-specific; use the exact value in Netlify's **Pending DNS verification** screen. Remove conflicting old web A/AAAA/CNAME records only after checking their purpose, then verify HTTPS and redirects. Keep any MX/TXT records used for mail and add Resend's verification records separately. See [DEPLOY_NETLIFY.md](./DEPLOY_NETLIFY.md).

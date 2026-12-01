@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articles, authors, getArticle } from "@/lib/content";
+import { articles as sampleArticles } from "@/lib/content";
+import { getPublicContent } from "@/lib/wordpress";
 import ArticleRow from "@/components/ArticleRow";
 
 export function generateStaticParams() {
-  return articles.map(({ slug }) => ({ slug }));
+  return process.env.WORDPRESS_API_URL ? [] : sampleArticles.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const article = getArticle(params.slug);
-  return { title: article?.title ?? "Shkrim", description: article?.dek };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const { articles } = await getPublicContent();
+  const article = articles.find((item) => item.slug === slug);
+  return { title: article?.title ?? "Shkrim", description: article?.dek, alternates: { canonical: `/shkrime/${slug}` }, openGraph: { title: article?.title, description: article?.dek, type: "article" } };
 }
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
-  const article = getArticle(params.slug);
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const { articles, authors } = await getPublicContent();
+  const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
 
   const author = authors.find((item) => item.slug === article.authorSlug);
@@ -23,6 +28,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
     : articles.filter((item) => item.slug !== article.slug && item.illustrative !== false).slice(0, 2);
 
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.dek, inLanguage: "sq", author: { "@type": article.authorSlug === "njerez-prej-letre" ? "Organization" : "Person", name: article.author }, publisher: { "@type": "Organization", name: "Njerëz prej Letre — Marginalia" }, mainEntityOfPage: `https://njerezprejletre.com/shkrime/${article.slug}` }).replace(/</g, "\\u003c") }} />
     {article.illustrative !== false && <div className="prototype-banner">Shkrim ilustrues për prototipin · Nuk është botim i një autori real</div>}
     <article className="article-page shell">
       <div className="article-breadcrumb"><Link href="/">Kryefaqja</Link><span>/</span><Link href={`/rubrika/${article.categorySlug}`}>{article.category}</Link></div>
@@ -35,7 +41,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       <div className="article-body-wrap">
         <aside className="article-aside"><span>Njerëz prej Letre</span><span>Lexim i ngadaltë<br/>Mendim i lirë</span></aside>
         <div className="article-body">
-          {article.paragraphs.map((paragraph, index) => <div key={index}>
+          {article.html ? <div className="wp-content" dangerouslySetInnerHTML={{ __html: article.html }} /> : article.paragraphs.map((paragraph, index) => <div key={index}>
             {index === article.headingParagraphIndex
               ? <h2 className="article-body-heading">{paragraph}</h2>
               : <p className={index === 0 ? "dropcap" : undefined}>{paragraph}</p>}

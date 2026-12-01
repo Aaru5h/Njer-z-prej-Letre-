@@ -20,6 +20,6 @@ export default function SiteHeader() {
       <nav className="desktop-nav" aria-label="Rubrikat kryesore">{nav.map(([label, href]) => <Link className={pathname === href ? "active" : ""} href={href} key={href}>{label}</Link>)}</nav>
       <div className="header-actions"><Link href="/kerko" className="icon-button" aria-label="Kërko"><SearchIcon /></Link><Link href="/dergo" className="submit-link">Dërgo shkrimin <span aria-hidden="true">↗</span></Link><button className="mobile-menu-button icon-button" aria-label={open ? "Mbyll menunë" : "Hap menunë"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <CloseIcon /> : <MenuIcon />}</button></div>
     </div>
-    {open && <nav className="mobile-nav" aria-label="Menuja mobile">{nav.map(([label, href]) => <Link href={href} key={href} onClick={() => setOpen(false)}>{label}</Link>)}<Link href="/rreth-nesh" onClick={() => setOpen(false)}>Rreth nesh</Link><Link href="/dergo" onClick={() => setOpen(false)}>Dërgo shkrimin</Link></nav>}
+    {open && <nav className="mobile-nav" aria-label="Menuja mobile">{nav.map(([label, href]) => <Link href={href} key={href} onClick={() => setOpen(false)}>{label}</Link>)}<Link href="/rreth-nesh" onClick={() => setOpen(false)}>Rreth nesh</Link><Link href="/dergo" onClick={() => setOpen(false)}>Dërgo shkrimin</Link><Link href="/kontakt" onClick={() => setOpen(false)}>Kontakt</Link></nav>}
   </header>;
 }
